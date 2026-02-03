@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0; font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8a5c2 0%, #f78fb3 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute; background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(2px); border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%; bottom: -100px; animation: floatUp 10s infinite ease-in; z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 30px;
+            padding: 30px; width: 92%; max-width: 420px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); z-index: 10;
+            max-height: 90vh; overflow-y: auto;
+        }
+
+        .img-box {
+            background: rgba(255, 255, 255, 0.4); border-radius: 20px;
+            padding: 10px; margin: 15px 0; display: inline-block;
+        }
+
+        .sticker { width: 140px; height: 140px; border-radius: 10px; object-fit: cover; }
+
+        .btn-continue {
+            background: #ff6b81; color: white; border: none;
+            padding: 12px 35px; font-size: 1rem; border-radius: 50px;
+            cursor: pointer; transition: 0.3s; font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.3);
+            margin-top: 10px;
+        }
+
+        .love-text {
+            text-align: left; font-size: 0.95rem; color: #444; 
+            line-height: 1.8; margin: 15px 0; font-style: italic;
+        }
+
+        .hidden { display: none; }
+        #noBtn { position: absolute; background: white; color: #ff4d6d; padding: 10px 20px; border-radius: 50px; }
+
+        .counter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 15px 0; }
+        .counter-item { background: rgba(255, 255, 255, 0.3); padding: 10px; border-radius: 15px; }
+        
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #ff1f47; }
+    </style>
+</head>
+<body>
+
+    <script>
+        for (let i = 0; i < 15; i++) {
+            let b = document.createElement('div'); b.className = 'bubble';
+            let s = Math.random() * 60 + 20 + 'px';
+            b.style.width = s; b.style.height = s; b.style.left = Math.random() * 100 + 'vw';
+            b.style.animationDuration = Math.random() * 5 + 7 + 's';
+            document.body.appendChild(b);
+        }
+    </script>
+
+    <div class="glass-card" id="card">
+        <div id="step1">
+            <h1>Unlock ❤️</h1>
+            <p>তুমার জন্ম দিন দাও</p>
+            <input type="date" id="dobInput" style="width:100%; padding:10px; border-radius:10px; border:none; margin-bottom:15px;">
+            <button class="btn-continue" onclick="checkDOB()">Unlock 🔓</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <h1>Our Journey ✨</h1>
+            <h2 style="color: #333; font-size: 1.2rem;">I'm Your Husband! 💍</h2>
+            <div class="counter-grid">
+                <div class="counter-item"><span id="days" style="font-weight:bold; display:block;">0</span> Days</div>
+                <div class="counter-item"><span id="hours" style="font-weight:bold; display:block;">0</span> Hours</div>
+            </div>
+            <button class="btn-continue" onclick="showNext(3)">View My Feelings</button>
+        </div>
+
+        <div id="step3" class="hidden">
+            <h1>From My Heart 💌</h1>
+            <div class="img-box">
+                <img src="https://media.tenor.com/Z8G689-p6pAAAAAi/mochi-cat.gif" class="sticker">
+            </div>
+            <div class="love-text">
+                🌸 প্রিয়তমা, তুমি জানো কি? তুমি আমার জীবনের সেই সুন্দর স্বপ্ন যা সত্যি হয়েছে।<br>
+                ✨ তোমার এক চিলতে হাসি আমার সব ক্লান্তি দূর করে দেয়।<br>
+                🌙 চাঁদ যেমন রাতকে সুন্দর করে, তুমি তেমনি আমার জীবনকে পূর্ণ করেছো।<br>
+                💖 আমি প্রতিটা মুহূর্তে আল্লাহর কাছে শুকরিয়া জানাই তোমাকে আমার জীবনে দেওয়ার জন্য।
+            </div>
+            <button class="btn-continue" onclick="showNext(4)">More... ❤️</button>
+        </div>
+
+        <div id="step4" class="hidden">
+            <h1>Promise to You 🤝</h1>
+            <div class="img-box">
+                <img src="https://media.tenor.com/U66p_Xz_P_MAAAAi/peach-goma-hug.gif" class="sticker">
+            </div>
+            <div class="love-text">
+                💫 আমি কথা দিচ্ছি, হাজারো ঝগড়া হলেও কখনো তোমার হাত ছাড়বো না।<br>
+                🏠 তুমিই আমার ঘর, তুমিই আমার শান্তি।<br>
+                🌈 পৃথিবীর সব সুখ তোমার পায়ের কাছে এনে দিতে চাই।<br>
+                ❤️ আমার শেষ নিঃশ্বাস পর্যন্ত আমি শুধু তোমাকেই ভালোবেসে যাবো।
+            </div>
+            <button class="btn-continue" onclick="showNext(5)">Final Question 🌹</button>
+        </div>
+
+        <div id="step5" class="hidden">
+            <h1>Always Mine? ❤️</h1>
+            <div class="img-box">
+                <img src="https://media.tenor.com/Of_7y3zGv_kAAAAi/peach-goma-love.gif" class="sticker">
+            </div>
+            <p>You well be marry me and my Queen forever?</p>
+            <div style="min-height: 100px; position: relative;">
+                <button class="btn-continue" onclick="finish()">Yes, Forever! 🥰</button>
+                <button id="noBtn" class="btn-continue" onmouseover="moveNo()" style="background: white; color:#ff4d6d;">No 😢</button>
+            </div>
+        </div>
+
+        <div id="step6" class="hidden">
+            <h1>I Knew It! 💖</h1>
+            <div class="img-box">
+                <img src="https://media.tenor.com/0v8X9-D-R78AAAAi/peach-goma.gif" class="sticker">
+            </div>
+            <p>আমাদের গল্পটা এভাবেই সুন্দর হোক আজীবন। <br> I Love You More Than Anything! ✨</p>
+            <button class="btn-continue" onclick="location.reload()">Replay</button>
+        </div>
+    </div>
+
+    <script>
+        const GF_DOB = "1998-05-15"; // জন্মদিন সেট করুন
+        const START_DATE = new Date("2023-02-14"); // শুরুর তারিখ
+
+        function checkDOB() {
+            const input = document.getElementById('dobInput').value;
+            if(input === GF_DOB) {
+                showNext(2); startClock();
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            } else { alert("ভুল তারিখ! ❤️"); }
+        }
+
+        function showNext(step) {
+            document.querySelectorAll('#card > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+        }
+
+        function startClock() {
+            setInterval(() => {
+                const diff = new Date() - START_DATE;
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            }, 1000);
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.left = (x - window.innerWidth/2 + 50) + 'px';
+            btn.style.top = (y - window.innerHeight/2 + 50) + 'px';
+        }
+
+        function finish() {
+            showNext(6);
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+        }
+    </script>
+</body>
+</html>
